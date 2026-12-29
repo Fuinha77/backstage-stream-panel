@@ -24,11 +24,10 @@ ol{list-style:none;counter-reset:n;padding:0;margin:30px 0 0;display:grid;grid-t
 footer{display:flex;flex-wrap:wrap;gap:10px 26px;padding:64px 0 40px;font-size:15px;color:var(--soft)}footer span{margin-right:auto}
 code{font:.9em Consolas,monospace;background:var(--box);border-radius:5px;padding:2px 6px}.data code{background:var(--bg)}
 @media(max-width:820px){.hero,.split,.split.obs,.wide,.wide.r,.data,ol{grid-template-columns:minmax(0,1fr);gap:28px}ol{gap:0}.wide.r .shot{order:-1}section{padding-top:64px}nav a:not(.me){display:none}.data{padding:28px 24px}.hero{padding-top:28px}}
-span.go{background:var(--box);color:var(--ink);border:1px solid var(--line)}
 @media(max-width:560px){.four{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body><div class="w">
-<nav><a class="me" href="#"><img src="docs/icon.png" alt="">Backstage</a><a href="#features">Features</a><a href="#start">Get started</a><a href="#data">Your data</a></nav>
-<header class="hero"><h1>Run your whole stream from one window.</h1><div><p>Twitch and YouTube chat, scenes, sound, your bot and your alerts, together. OBS does the streaming, and you don't have to touch it.</p><span class="go">Coming soon</span><p class="small">For Windows 10 and 11, with OBS Studio</p></div></header>
+<nav><a class="me" href="#"><img src="docs/icon.png" alt="">Backstage</a><a href="#features">Features</a><a href="#start">Get started</a><a href="#data">Your data</a><a href="docs/Backstage-guide.pdf">Guide (PDF)</a></nav>
+<header class="hero"><h1>Run your whole stream from one window.</h1><div><p>Twitch and YouTube chat, scenes, sound, your bot and your alerts, together. OBS does the streaming, and you don't have to touch it.</p><a class="go" href="https://github.com/Fuinha77/backstage-stream-panel/releases/latest/download/Backstage-Setup.exe">Download for Windows</a><p class="small">For Windows 10 and 11, with OBS Studio</p></div></header>
 <div class="pick" role="group" aria-label="Picture"><button data-p="stream" aria-pressed="true">Dark</button><button data-p="light" aria-pressed="false">Light</button></div>
 <div class="shot"><img id="big" src="docs/stream.png" width="1360" height="891" alt="Backstage during a stream, with chat on the left, OBS in the middle and stream info on the right"></div>
 
@@ -49,15 +48,15 @@ span.go{background:var(--box);color:var(--ink);border:1px solid var(--line)}
 <section class="wide"><div class="shot"><img src="docs/mod.png" width="856" height="540" alt="A ban appeal with the messages from that stream"></div><div><h2>Fair ban appeals</h2><p class="soft">Read what someone wrote before they were banned, who banned them and why. Then decide.</p></div></section>
 
 <section id="start"><h2>Ready in about 10 minutes</h2><ol>
-<li><h3>Install Backstage</h3><p class="soft">Open <code>Backstage-Setup.exe</code>. If Windows warns about an unknown publisher, press More info, then Run anyway.</p></li>
+<li><h3>Install Backstage</h3><p class="soft"><a href="https://github.com/Fuinha77/backstage-stream-panel/releases/latest/download/Backstage-Setup.exe">Download</a> and open <code>Backstage-Setup.exe</code>. If Windows warns about an unknown publisher, press More info, then Run anyway.</p></li>
 <li><h3>Connect OBS</h3><p class="soft">Close OBS, open Backstage and press Switch it on. Then press Open OBS.</p></li>
 <li><h3>Connect Twitch</h3><p class="soft">Press Accounts, then Connect Twitch, and approve it in your browser.</p></li>
 <li><h3>Add your bot (optional)</h3><p class="soft">Give it its own Twitch account, or let it talk from yours.</p></li>
 <li><h3>Add YouTube (optional)</h3><p class="soft">It needs two free values from Google. Accounts shows the steps.</p></li>
 <li><h3>Go live</h3><p class="soft">Fill in the stream info, press Update, then press Go live twice.</p></li></ol></section>
 
-<section id="data"><div class="data"><h2>Your data stays with you</h2><ul class="soft"><li>There's no Backstage account and no Backstage server. Your settings are saved on your PC.</li><li>Sign-ins are encrypted for your Windows account, and only sent to Twitch and Google.</li><li>Backstage doesn't ask Twitch for your email, stream key or whispers.</li><li>Twitch chat is kept on your PC for 30 days. The last messages of people who were banned or timed out are kept for up to half a year.</li></ul></div></section>
-<footer><span>Backstage</span></footer></div>
+<section id="data"><div class="data"><h2>Your data stays with you</h2><ul class="soft"><li>There's no Backstage account and no Backstage server. Your settings are saved on your PC.</li><li>Sign-ins are encrypted for your Windows account, and only sent to Twitch and Google.</li><li>When it opens, Backstage asks GitHub if there's a new version. It only installs one when you press the button.</li><li>Backstage doesn't ask Twitch for your email, stream key or whispers.</li><li>Twitch chat is kept on your PC for 30 days. The last messages of people who were banned or timed out are kept for up to half a year.</li></ul></div></section>
+<footer><span>Backstage</span><a href="docs/Backstage-guide.pdf">Guide (PDF)</a><a href="https://github.com/Fuinha77/backstage-stream-panel/releases">All versions</a></footer></div>
 <script>
 const all=[...document.querySelectorAll('.pick button')],big=document.getElementById('big');
 for(const b of all)b.onclick=()=>{big.src=`docs/${b.dataset.p}.png`;document.documentElement.dataset.look=b.dataset.p=='light'?'light':'dark';all.forEach(x=>x.setAttribute('aria-pressed',x==b))}
